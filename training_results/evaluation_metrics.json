@@ -1,0 +1,91 @@
+{
+  "test_loss": 0.30658310651779175,
+  "test_accuracy": 0.8782894611358643,
+  "classification_report": {
+    "Cinammon_RoughBark": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1-score": 0.6666666666666666,
+      "support": 16.0
+    },
+    "Cinammon_StripeCanker": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 16.0
+    },
+    "Cinammon__healthy_leaves": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16.0
+    },
+    "Cinammon__leaf_spot_disease": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16.0
+    },
+    "Coffee__Healthy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 30.0
+    },
+    "Coffee__Leaf_rust": {
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.983050847457627,
+      "support": 30.0
+    },
+    "Coffee__Miner": {
+      "precision": 0.9666666666666667,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9666666666666667,
+      "support": 30.0
+    },
+    "Coffee__Phoma": {
+      "precision": 0.967741935483871,
+      "recall": 1.0,
+      "f1-score": 0.9836065573770492,
+      "support": 30.0
+    },
+    "Tea_Healthy": {
+      "precision": 0.9444444444444444,
+      "recall": 0.5666666666666667,
+      "f1-score": 0.7083333333333334,
+      "support": 30.0
+    },
+    "Tea_algal_spot": {
+      "precision": 0.9629629629629629,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.912280701754386,
+      "support": 30.0
+    },
+    "Tea_gray_blight": {
+      "precision": 0.8285714285714286,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.8923076923076922,
+      "support": 30.0
+    },
+    "Tea_red_leaf_spot": {
+      "precision": 0.725,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.8285714285714285,
+      "support": 30.0
+    },
+    "accuracy": 0.8782894736842105,
+    "macro avg": {
+      "precision": 0.8246156198441145,
+      "recall": 0.8583333333333334,
+      "f1-score": 0.8284569911779042,
+      "support": 304.0
+    },
+    "weighted avg": {
+      "precision": 0.8613869182364514,
+      "recall": 0.8782894736842105,
+      "f1-score": 0.8582604720089216,
+      "support": 304.0
+    }
+  }
+}

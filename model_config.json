@@ -1,0 +1,25 @@
+{
+  "model_architecture": "MobileNetV2",
+  "input_shape": [
+    128,
+    128,
+    3
+  ],
+  "num_classes": 12,
+  "classes": [
+    "Cinammon_RoughBark",
+    "Cinammon_StripeCanker",
+    "Cinammon__healthy_leaves",
+    "Cinammon__leaf_spot_disease",
+    "Coffee__Healthy",
+    "Coffee__Leaf_rust",
+    "Coffee__Miner",
+    "Coffee__Phoma",
+    "Tea_Healthy",
+    "Tea_algal_spot",
+    "Tea_gray_blight",
+    "Tea_red_leaf_spot"
+  ],
+  "normalization": "mobilenet_v2.preprocess_input layer embedded inside model",
+  "dataset_splits": "PlantGuard_Split_Dataset (train, val, test)"
+}

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>View Result — PlantGuard AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@600;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --glass: rgba(255, 255, 255, .08);
+      --white: #fff;
+      --green: #22c55e;
+      --light-green: #3dd087;
+      --border: rgba(255, 255, 255, .15);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      font-family: Inter, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%,
+          #1b4332 0%,
+          #0b2820 55%,
+          #071a14 100%);
+    }
+
+    /* Navigation */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(5, 20, 14, .85);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1150px;
+      padding: 16px 20px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      color: #e5f7ee;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .brand i {
+      color: var(--light-green);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      color: #e5f7ee;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover {
+      color: var(--light-green);
+    }
+
+    /* Main */
+
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 45px 20px;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+    }
+
+    .heading {
+      font-family: Poppins, sans-serif;
+      margin-top: 0;
+      margin-bottom: 25px;
+    }
+
+    .heading i {
+      color: var(--light-green);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Image */
+
+    .plant-image {
+      width: 100%;
+      min-height: 250px;
+      max-height: 550px;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .05);
+    }
+
+    .image-placeholder {
+      min-height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 255, 255, .07);
+      border-radius: 16px;
+      color: #b8d5c5;
+    }
+
+    /* Details */
+
+    .detail-item {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+    }
+
+    .detail-item h3 {
+      color: var(--light-green);
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .detail-item p {
+      margin: 0;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+
+    .disease {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .confidence {
+      color: var(--light-green);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    /* Tags */
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .tag-input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .07);
+      color: white;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .tag-input:focus {
+      border-color: var(--light-green);
+    }
+
+    .tag-input::placeholder {
+      color: #aabbb3;
+    }
+
+    /* Buttons */
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #04210f;
+      border: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: white;
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    /* Messages */
+
+    #message {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    #message.success {
+      display: block;
+      background: #166d4f;
+    }
+
+    #message.error {
+      display: block;
+      background: #7f1d1d;
+    }
+
+    footer {
+      padding: 28px;
+      text-align: center;
+      background: rgba(0, 0, 0, .2);
+      border-top: 1px solid var(--border);
+      color: #d6ffe9;
+      font-size: 13px;
+    }
+
+    /* Mobile */
+
+    @media(max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .section {
+        padding: 22px 12px;
+      }
+
+      .buttons .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+
+  <header class="nav">
+    <div class="nav-inner">
+
+      <a class="brand" href="/index">
+        <i class="fa-solid fa-leaf"></i> PlantGuard AI
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/index">Home</a></li>
+          <li><a href="/history">History</a></li>
+          <li><a href="/about2">About</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- Main Report -->
+
+  <section class="section">
+
+    <div class="card">
+
+      <h2 class="heading">
+        <i class="fa-solid fa-file-lines"></i>
+        Detailed Report
+      </h2>
+
+      <div class="grid">
+
+        <!-- Plant Image -->
+
+        <div>
+
+          {% if prediction.image_url %}
+
+          <img src="{{ prediction.image_url }}" alt="Scanned plant" class="plant-image"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+
+          <div class="image-placeholder" style="display:none;">
+            Image could not be loaded.
+          </div>
+
+          {% else %}
+
+          <div class="image-placeholder">
+            <i class="fa-solid fa-leaf fa-3x"></i>
+          </div>
+
+          {% endif %}
+
+        </div>
+
+
+        <!-- Prediction Information -->
+
+        <div>
+
+          <div class="detail-item">
+            <h3>Disease</h3>
+            <p class="disease">
+              {{ prediction.predicted_class or 'Unknown Disease' }}
+            </p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Plant</h3>
+            <p>{{ prediction.plant_name or 'Not available' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Severity</h3>
+            <p>{{ prediction.severity or 'Unknown' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Confidence</h3>
+            <p class="confidence">
+              {% if prediction.confidence is not none %}
+              {{ "%.2f"|format(prediction.confidence|float * 100) }}%
+              {% else %}
+              Not available
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Soil</h3>
+            <p>{{ prediction.soil or '—' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Weather</h3>
+            <p>{{ prediction.weather or '—' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Solution</h3>
+            <p>{{ prediction.solution or 'Not available' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Agronomic Tips</h3>
+            <p>{{ prediction.agronomic or prediction.tips or 'Not available' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Chemicals</h3>
+            <p>{{ prediction.chemicals or prediction.biochemical or 'Not available' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Dosage</h3>
+            <p>{{ prediction.dosage or 'Not available' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Preventive Measures</h3>
+            <p>{{ prediction.preventive or 'Not available' }}</p>
+          </div>
+
+          <div class="detail-item">
+            <h3>Spray Interval</h3>
+            <p>{{ prediction.spray_interval or 'Not available' }}</p>
+          </div>
+
+
+          <!-- Tags -->
+
+          <div class="detail-item">
+
+            <h3>
+              <i class="fa-solid fa-hashtag"></i>
+              Tags
+            </h3>
+
+            <div class="tags">
+
+              {% if prediction.tags %}
+
+              {% for t in prediction.tags.split(',') %}
+
+              {% if t.strip() %}
+              <span class="tag">#{{ t.strip() }}</span>
+              {% endif %}
+
+              {% endfor %}
+
+              {% else %}
+
+              <span>No tags added</span>
+
+              {% endif %}
+
+            </div>
+
+            <input type="text" id="tagInput" class="tag-input" value="{{ prediction.tags or '' }}"
+              placeholder="Enter tags separated by commas">
+
+            <button type="button" id="saveBtn" class="btn btn-primary" data-prediction-id="{{ prediction.id }}"
+              style="margin-top:12px;">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save Tags
+            </button>
+
+            <div id="message"></div>
+
+          </div>
+
+
+          <!-- Actions -->
+
+          <div class="buttons">
+
+            <a href="/history" class="btn btn-ghost">
+              <i class="fa-solid fa-arrow-left"></i>
+              Back to History
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Footer -->
+
+  <footer>
+    © 2026 PlantGuard AI. All rights reserved.
+  </footer>
+
+
+  <!-- JavaScript -->
+
+  <script>
+
+    const saveButton = document.getElementById("saveBtn");
+
+    saveButton.addEventListener("click", async function () {
+
+      const tagInput = document.getElementById("tagInput");
+      const message = document.getElementById("message");
+
+      const tags = tagInput.value.trim();
+
+      // Read prediction ID from the HTML data attribute.
+      const predictionId = saveButton.dataset.predictionId;
+
+      if (!predictionId) {
+        message.className = "error";
+        message.textContent = "Prediction ID is missing.";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("tags", tags);
+
+      saveButton.disabled = true;
+      saveButton.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+      message.style.display = "none";
+
+      try {
+
+        const response = await fetch(
+          "/add_tags/" + encodeURIComponent(predictionId),
+          {
+            method: "POST",
+            body: formData
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            result.error || "Failed to save tags."
+          );
+        }
+
+        message.className = "success";
+        message.textContent = "Tags saved successfully!";
+
+        setTimeout(function () {
+          window.location.reload();
+        }, 1000);
+
+      } catch (error) {
+
+        message.className = "error";
+        message.textContent = error.message;
+
+      } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.innerHTML =
+          '<i class="fa-solid fa-floppy-disk"></i> Save Tags';
+
+      }
+
+    });
+
+    // Static Preview Safeguard for VS Code Live Server
+    (function initStaticPreview() {
+      const openTag = String.fromCharCode(123) + String.fromCharCode(37);
+      const closeTag = String.fromCharCode(37) + String.fromCharCode(125);
+      const openVar = String.fromCharCode(123) + String.fromCharCode(123);
+      const closeVar = String.fromCharCode(125) + String.fromCharCode(125);
+
+      if (!document.body.innerHTML.includes(openTag) && !document.body.innerHTML.includes(openVar)) return;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      const textNodesToRemove = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.nodeValue && (
+          node.nodeValue.includes(openTag) ||
+          node.nodeValue.includes(openVar) ||
+          node.nodeValue.includes(closeTag) ||
+          node.nodeValue.includes(closeVar)
+        )) {
+          textNodesToRemove.push(node);
+        }
+      }
+      textNodesToRemove.forEach(n => n.remove());
+
+      const d = document.querySelector(".disease");
+      if (d) d.textContent = "Coffee__Leaf_rust";
+      const conf = document.querySelector(".confidence");
+      if (conf) conf.textContent = "97.80%";
+      const img = document.querySelector(".plant-image");
+      if (img) {
+        img.src = "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800";
+        img.style.display = "block";
+      }
+      const ph = document.querySelector(".image-placeholder");
+      if (ph) ph.style.display = "none";
+    })();
+
+  </script>
+
+</body>
+
+</html>

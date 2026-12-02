@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Prediction History - PlantGuard AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --green-900: #071a14;
+      --green-800: #0b2820;
+      --green-700: #115941;
+      --green-500: #2ecc71;
+      --green-400: #3dd087;
+      --white: #ffffff;
+      --muted: #b8ccc3;
+      --glass: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--white);
+      font-family: Inter, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%,
+          #1b4332 0%,
+          #0b2820 55%,
+          #071a14 100%);
+    }
+
+    /* NAVIGATION */
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 20, 14, 0.85);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 18px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      color: #e5f7ee;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand i {
+      color: var(--green-400);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #e5f7ee;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-400);
+    }
+
+    /* MAIN SECTION */
+
+    .container {
+      max-width: 1400px;
+      margin: 12px auto 40px;
+      padding: 35px 24px;
+    }
+
+    .history-box {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 45px 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      min-height: 450px;
+    }
+
+    .heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-family: Poppins, Inter, sans-serif;
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: #d1ddd7;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* ACTIONS */
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      min-width: 255px;
+    }
+
+    .search-box i {
+      font-size: 17px;
+      color: #94a3b8;
+    }
+
+    .search-box input {
+      background: transparent;
+      color: white;
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .search-box input::placeholder {
+      color: #94a3b8;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-green {
+      background: #22c55e;
+      color: #052315;
+      border: none;
+    }
+
+    .btn-green:hover {
+      background: #3dd087;
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.35);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+      color: #fff;
+    }
+
+    /* FLASH MESSAGES */
+
+    .flash {
+      padding: 12px 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      background: #1e7f53;
+      font-weight: 600;
+    }
+
+    /* HISTORY GRID */
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 25px;
+    }
+
+    .history-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .history-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .history-image {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .disease-name {
+      display: block;
+      background: rgba(255, 255, 255, 0.17);
+      border-radius: 20px;
+      padding: 9px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .details {
+      color: #d1ddd7;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .details strong {
+      color: white;
+    }
+
+    /* TAGS */
+
+    .tags {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 10px 0 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.13);
+      padding: 5px 10px;
+      border-radius: 20px;
+      color: #eafff3;
+      font-size: 12px;
+    }
+
+    .no-tags {
+      color: #aabbb3;
+      font-size: 13px;
+    }
+
+    /* CARD BUTTONS */
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+      font-size: 17px;
+      transition: 0.2s;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .view-btn {
+      background: #22c55e;
+      color: #052315;
+      border: none;
+    }
+
+    .view-btn:hover {
+      background: #3dd087;
+    }
+
+    .delete-btn:hover {
+      background: #991b1b;
+      color: #fff;
+    }
+
+    /* EMPTY HISTORY */
+
+    .empty-state {
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .empty-state i {
+      font-size: 55px;
+      color: var(--green-400);
+      margin-bottom: 20px;
+    }
+
+    .empty-state h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #b8ccc3;
+      max-width: 420px;
+      margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+
+    .empty-state a {
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 30px 15px;
+      text-align: center;
+      color: #d6ffe9;
+      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 700px) {
+      .nav-inner {
+        padding: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .container {
+        padding: 15px;
+      }
+
+      .history-box {
+        padding: 25px 15px;
+      }
+
+      .heading-row {
+        align-items: stretch;
+      }
+
+      .actions {
+        width: 100%;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .actions .btn {
+        flex: 1;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="nav">
+    <div class="nav-inner">
+
+      <a class="brand" href="/">
+        <i class="fa-solid fa-leaf"></i>
+        PlantGuard AI
+      </a>
+
+      <nav class="nav-links">
+        <a href="/index">Home</a>
+        <a href="/history">History</a>
+        <a href="/about2">About</a>
+        <a href="/logout" style="color: #fca5a5;"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+
+  <main class="container">
+
+    <section class="history-box">
+
+      <div class="heading-row">
+
+        <div>
+          <h1>Prediction History</h1>
+          <p class="subtitle" id="recordSubtitle">
+            {% if history %}{{ history|length }} records{% else %}0 records{% endif %}
+          </p>
+        </div>
+
+        <div class="actions">
+
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Search disease or plant..." oninput="searchHistory()">
+          </div>
+
+          <a href="{{ url_for('export_csv') }}" class="btn">
+            <i class="fa-solid fa-file-csv"></i>
+            Export CSV
+          </a>
+
+          {% if history %}
+          <a href="{{ url_for('delete_all_history') }}" class="btn btn-danger"
+            onclick="return confirm('Are you sure you want to delete ALL your prediction history?')">
+            <i class="fa-solid fa-trash"></i>
+            Delete All
+          </a>
+          {% endif %}
+
+        </div>
+
+      </div>
+
+
+      <!-- FLASH MESSAGES -->
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+      <div class="flash">
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% endwith %}
+
+
+      <!-- HISTORY RECORDS -->
+
+      {% if history %}
+
+      <div class="history-grid" id="historyGrid">
+
+        {% for h in history %}
+
+        <article class="history-card"
+          data-search="{{ (h.predicted_class or '')|lower }} {{ (h.plant_name or '')|lower }} {{ (h.severity or '')|lower }}">
+
+          <!-- PLANT IMAGE -->
+
+          {% if h.image_path %}
+          {% set image_filename = h.image_path.replace('\\', '/').split('/')[-1] %}
+          <img class="history-image" src="{{ url_for('static', filename='uploads/' ~ image_filename) }}"
+            alt="Scanned plant image" onerror="this.src='https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800'">
+          {% else %}
+          <div class="history-image" style="display:flex;align-items:center;justify-content:center;">
+            <i class="fa-solid fa-leaf" style="font-size:45px;color:var(--green-400);"></i>
+          </div>
+          {% endif %}
+
+
+          <!-- CARD INFORMATION -->
+
+          <div class="card-content">
+
+            <span class="disease-name">
+              {{ h.predicted_class or 'Unknown Disease' }}
+            </span>
+
+            <div class="details">
+
+              <div>
+                <strong>Plant:</strong>
+                {{ h.plant_name or 'Not available' }}
+              </div>
+
+              <div>
+                <strong>Confidence:</strong>
+                {% if h.confidence is not none %}
+                {{ "%.2f"|format(h.confidence * 100) }}%
+                {% else %}
+                Not available
+                {% endif %}
+              </div>
+
+              <div>
+                <strong>Severity:</strong>
+                {{ h.severity or 'Unknown' }}
+              </div>
+
+              <div>
+                <strong>Soil:</strong>
+                {{ h.soil or 'Not specified' }}
+              </div>
+
+              <div>
+                <strong>Weather:</strong>
+                {{ h.weather or 'Not specified' }}
+              </div>
+
+              <div>
+                <strong>Date:</strong>
+                {{ h.predicted_at or 'Not available' }}
+              </div>
+
+            </div>
+
+
+            <!-- TAGS -->
+
+            <div class="tags">
+
+              {% if h.tags %}
+              {% for tag in h.tags.split(',') %}
+              {% if tag.strip() %}
+              <span class="tag">
+                #{{ tag.strip() }}
+              </span>
+              {% endif %}
+              {% endfor %}
+              {% else %}
+              <span class="no-tags">
+                No tags
+              </span>
+              {% endif %}
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="card-actions">
+
+              <a href="{{ url_for('view', id=h.id) }}" class="icon-btn view-btn" title="View prediction">
+                <i class="fa-solid fa-eye"></i>
+              </a>
+
+              <a href="{{ url_for('export_pdf', id=h.id) }}" class="icon-btn" title="Download PDF">
+                <i class="fa-solid fa-file-pdf"></i>
+              </a>
+
+              <a href="{{ url_for('delete_prediction', id=h.id) }}" class="icon-btn delete-btn"
+                title="Delete prediction" onclick="return confirm('Delete this prediction?')">
+                <i class="fa-solid fa-trash"></i>
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        {% endfor %}
+
+      </div>
+
+
+      <!-- SEARCH EMPTY MESSAGE -->
+
+      <div id="noSearchResults" class="empty-state hidden">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <h2>No matching records found</h2>
+        <p>Try searching with another plant or disease name.</p>
+      </div>
+
+
+      {% else %}
+
+
+      <!-- NO HISTORY -->
+
+      <div class="empty-state" id="emptyStateBox">
+
+        <i class="fa-solid fa-leaf"></i>
+
+        <h2>No history found</h2>
+
+        <p>
+          You haven't scanned any plant images yet.
+          Start scanning to see your prediction history here.
+        </p>
+
+        <a href="/index" class="btn btn-green">
+          <i class="fa-solid fa-camera"></i>
+          Start Scanning
+        </a>
+
+      </div>
+
+      {% endif %}
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 PlantGuard AI. All rights reserved.
+  </footer>
+
+
+  <!-- SCRIPTS -->
+
+  <script>
+    // Search filter function
+    function searchHistory() {
+      const input = document.getElementById("searchInput").value.toLowerCase().trim();
+      const cards = document.querySelectorAll(".history-card");
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const searchData = (card.dataset.search || card.textContent).toLowerCase();
+        if (searchData.includes(input)) {
+          card.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+      const noResults = document.getElementById("noSearchResults");
+      if (noResults) {
+        if (visibleCount === 0 && cards.length > 0) {
+          noResults.classList.remove("hidden");
+        } else {
+          noResults.classList.add("hidden");
+        }
+      }
+    }
+
+    // STATIC PREVIEW SAFEGUARD:
+    // If the template is opened in VS Code Live Server (127.0.0.1:5500) or file://,
+    // Jinja2 is not executed on a server. Clean up raw Jinja text nodes and show realistic preview cards.
+    (function initStaticPreview() {
+      const openTag = String.fromCharCode(123) + String.fromCharCode(37);
+      const closeTag = String.fromCharCode(37) + String.fromCharCode(125);
+      const openVar = String.fromCharCode(123) + String.fromCharCode(123);
+      const closeVar = String.fromCharCode(125) + String.fromCharCode(125);
+
+      const bodyHtml = document.body.innerHTML;
+      const hasUnparsedJinja = bodyHtml.includes(openTag) || bodyHtml.includes(openVar);
+      if (!hasUnparsedJinja) {
+        return; // Running normally via Flask backend!
+      }
+
+      // Remove raw Jinja text nodes that leak into static preview
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      const textNodesToRemove = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.nodeValue && (
+          node.nodeValue.includes(openTag) ||
+          node.nodeValue.includes(openVar) ||
+          node.nodeValue.includes(closeTag) ||
+          node.nodeValue.includes(closeVar)
+        )) {
+          textNodesToRemove.push(node);
+        }
+      }
+      textNodesToRemove.forEach(n => n.remove());
+
+      // Update subtitle
+      const sub = document.getElementById("recordSubtitle");
+      if (sub) sub.textContent = "3 records (Preview)";
+
+      // Hide empty state in preview
+      const emptyBox = document.getElementById("emptyStateBox");
+      if (emptyBox) emptyBox.style.display = "none";
+
+      // Populate preview grid with sample cards
+      let grid = document.getElementById("historyGrid");
+      if (!grid) {
+        grid = document.createElement("div");
+        grid.className = "history-grid";
+        grid.id = "historyGrid";
+        const emptyStateEl = document.getElementById("emptyStateBox");
+        if (emptyStateEl && emptyStateEl.parentNode) {
+          emptyStateEl.parentNode.insertBefore(grid, emptyStateEl);
+        }
+      }
+
+      const sampleCards = [
+        {
+          name: "Coffee__Leaf_rust",
+          plant: "Coffee",
+          conf: "97.80%",
+          sev: "Moderate",
+          soil: "Loamy",
+          weather: "Humid",
+          date: "2026-11-16 14:32",
+          tags: ["coffee", "rust", "fungal"],
+          img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=800"
+        },
+        {
+          name: "Tea_algal_spot",
+          plant: "Tea",
+          conf: "94.50%",
+          sev: "Mild",
+          soil: "Acidic",
+          weather: "Rainy",
+          date: "2026-11-15 11:20",
+          tags: ["tea", "algal_spot"],
+          img: "https://images.unsplash.com/photo-1528183429752-a97d0bf99b5a?q=80&w=800"
+        },
+        {
+          name: "Cinammon_StripeCanker",
+          plant: "Cinnamon",
+          conf: "98.10%",
+          sev: "Severe",
+          soil: "Sandy Loam",
+          weather: "Warm",
+          date: "2026-11-14 09:15",
+          tags: ["cinnamon", "stripe_canker"],
+          img: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800"
+        }
+      ];
+
+      grid.innerHTML = sampleCards.map(d => `
+        <article class="history-card" data-search="${d.name.toLowerCase()} ${d.plant.toLowerCase()} ${d.sev.toLowerCase()}">
+          <img class="history-image" src="${d.img}" alt="${d.name}">
+          <div class="card-content">
+            <span class="disease-name">${d.name}</span>
+            <div class="details">
+              <div><strong>Plant:</strong> ${d.plant}</div>
+              <div><strong>Confidence:</strong> ${d.conf}</div>
+              <div><strong>Severity:</strong> ${d.sev}</div>
+              <div><strong>Soil:</strong> ${d.soil}</div>
+              <div><strong>Weather:</strong> ${d.weather}</div>
+              <div><strong>Date:</strong> ${d.date}</div>
+            </div>
+            <div class="tags">
+              ${d.tags.map(t => `<span class="tag">#${t}</span>`).join(" ")}
+            </div>
+            <div class="card-actions">
+              <a href="/view/1" class="icon-btn view-btn" title="View prediction"><i class="fa-solid fa-eye"></i></a>
+              <a href="/export_pdf/1" class="icon-btn" title="Download PDF"><i class="fa-solid fa-file-pdf"></i></a>
+              <a href="#" class="icon-btn delete-btn" title="Delete"><i class="fa-solid fa-trash"></i></a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    })();
+  </script>
+
+</body>
+
+</html>

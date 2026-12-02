@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error — PlantGuard AI</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+      margin-top: 80px;
+      padding: 20px;
+    }
+
+    .error-box {
+      display: inline-block;
+      background: #ffeaea;
+      border: 1px solid #ffb3b3;
+      padding: 30px 45px;
+      border-radius: 14px;
+      color: #a33;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      max-width: 500px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    a:hover {
+      background: rgba(0, 123, 255, 0.08);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="error-box">
+    <h2 id="errorMessage">{% if error %}{{ error }}{% elif message %}{{ message }}{% else %}Error: Invalid Image or Action{% endif %}</h2>
+    <a href="/">⬅️ Go Back to Upload Page</a>
+  </div>
+
+  <script>
+    // Safeguard for static preview (e.g. VS Code Live Server at 127.0.0.1:5500)
+    (function() {
+      const openTag = String.fromCharCode(123) + String.fromCharCode(37);
+      const openVar = String.fromCharCode(123) + String.fromCharCode(123);
+      const el = document.getElementById("errorMessage");
+      if (el && (el.textContent.includes(openTag) || el.textContent.includes(openVar) || !el.textContent.trim())) {
+        el.textContent = "Error: Invalid Image or Action";
+      }
+    })();
+  </script>
+</body>
+
+</html>
